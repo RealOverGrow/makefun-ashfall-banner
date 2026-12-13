@@ -209,10 +209,17 @@ function drawRosterAndLog(ctx, state) {
 
 function drawBottom(ctx, state, ui) {
   ctx.fillStyle = DIM; ctx.font = '13.5px Georgia, serif'; ctx.textAlign = 'left';
-  ctx.fillText('Click a companion, then a green tile to move · click a foe in the red ring to attack', 16, 642);
-  ctx.fillText('Keys 1–3 abilities · Tab next unit · Arrows+Enter cursor · E end turn · N next mission · R retry', 16, 664);
+  // Hint column stays left of NEXT_BTN (x 396): three short lines, none
+  // running under the Mission / End turn buttons at 1280x720.
+  ctx.fillText('Click a companion, then a green tile to move', 16, 636);
+  ctx.fillText('Click a foe in the red ring to attack · 1–3 abilities', 16, 654);
+  ctx.fillText('Tab next unit · Arrows+Enter cursor · E end · N/R', 16, 672);
   ctx.fillStyle = '#e8b34b'; ctx.font = 'bold 14px Georgia, serif';
-  ctx.fillText(ui.message || 'Your move: Sergeant Vale holds Ember Ford — rout the raiders.', 16, 692);
+  const msg = ui.message || 'Your move: Sergeant Vale holds Ember Ford — rout the raiders.';
+  // Keep the status line clear of the combat-log panel (x 722): shrink
+  // long messages instead of letting them run underneath it.
+  if (ctx.measureText(msg).width > 694) ctx.font = 'bold 12px Georgia, serif';
+  ctx.fillText(msg, 16, 696);
   for (const [btn, label, hot] of [
     [NEXT_BTN, state.over === 'victory' ? 'Next mission ▸ (N)' : 'Mission ' + (state.missionIndex + 1) + ' / ' + SCOPE.missions, !!state.over],
     [END_TURN_BTN, 'End turn ⏎ (E)', !state.over],
